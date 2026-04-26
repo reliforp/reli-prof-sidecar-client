@@ -58,9 +58,9 @@ final class MemoryLimitHandler
      * @param int $reserve_bytes emergency memory reserve size (default: 256 KB)
      */
     public static function register(
-        string $socket_path = null,
-        callable $on_response = null,
-        callable $on_error = null,
+        $socket_path = null,
+        $on_response = null,
+        $on_error = null,
         int $reserve_bytes = self::DEFAULT_RESERVE_BYTES
     ) {
         // Pre-load classes so autoload doesn't run inside the shutdown handler.
@@ -82,9 +82,9 @@ final class MemoryLimitHandler
      * @return \Closure
      */
     private static function createHandler(
-        string $socket_path = null,
-        callable $on_response = null,
-        callable $on_error = null
+        $socket_path = null,
+        $on_response = null,
+        $on_error = null
     ): \Closure {
         return static function () use ($socket_path, $on_response, $on_error) {
             // Release emergency reserve to free memory for socket operations

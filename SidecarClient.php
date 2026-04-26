@@ -46,7 +46,7 @@ final class SidecarClient
      * @param array<string, string> $default_metadata merged into every request (per-call metadata wins)
      */
     public function __construct(
-        string $socket_path = null,
+        $socket_path = null,
         int $timeout_seconds = 30,
         array $default_metadata = []
     ) {
@@ -76,9 +76,9 @@ final class SidecarClient
      */
     public function requestDump(
         int $pid,
-        string $error_file = null,
-        int $error_line = null,
-        string $label = null,
+        $error_file = null,
+        $error_line = null,
+        $label = null,
         array $metadata = []
     ) {
         $payload = ['command' => 'dump', 'pid' => $pid];

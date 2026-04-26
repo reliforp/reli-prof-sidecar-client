@@ -67,7 +67,7 @@ final class SidecarClientResponse
      * @param array<string, mixed>|null $error_context
      * @param array<string, int>|null $memory_stats heap stats and RSS at snapshot time
      */
-    public function __construct(string $status, int $protocol_version = null, string $path = null, int $bytes = null, array $trace = [], array $error_context = null, array $memory_stats = null, string $message = null)
+    public function __construct(string $status, $protocol_version = null, $path = null, $bytes = null, array $trace = [], $error_context = null, $memory_stats = null, $message = null)
     {
         $this->status = $status;
         $this->protocol_version = $protocol_version;
